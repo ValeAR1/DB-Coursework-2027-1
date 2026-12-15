@@ -1,58 +1,90 @@
-# Query 4 · Selection over the water warehouse
+# Database projects · FARMACONTROL
 
-**Question.** Which neighborhood records of development level ALTO had a billed consumption above 30,000 m³ in bimester 2 of 2019?
+Semester 2027-1 · 3CV2 · IPN · ESCOM
 
-**Relational algebra** (RelaX syntax, file [`04-algebra.txt`](04-algebra.txt)):
+[See Partial 1](#partial-1) · [See Partial 2](#partial-2) · [See Partial 3](#partial-3)
 
-```text
-π alcaldia, colonia, consumo_total (σ anio = 2019 and bimestre = 2 and indice_des = 'ALTO' and consumo_total > 30000 (((fact_consumo_agua ⨝ dim_tiempo) ⨝ dim_ubicacion) ⨝ dim_indice_des))
-```
+Format reference: Android coursework repository · Project README example
 
-**Operator tree.** Root operator: π. Core operator: σ over three natural joins that follow the star schema (the fact table joins its three dimensions).
+## Team
 
-```mermaid
-flowchart TD
-  P["π alcaldia, colonia, consumo_total"] --> S["σ anio=2019 ∧ bimestre=2 ∧ indice_des='ALTO' ∧ consumo_total>30000"]
-  S --> J3["⨝ (id_indice_des)"]
-  J3 --> J2["⨝ (id_ubicacion)"]
-  J3 --> D["dim_indice_des"]
-  J2 --> J1["⨝ (id_tiempo)"]
-  J2 --> U["dim_ubicacion"]
-  J1 --> F["fact_consumo_agua"]
-  J1 --> T["dim_tiempo"]
-```
+| Team member | GitHub | Contribution |
+| --- | --- | --- |
+| Valeria Altamirano | [@ValeAR1](https://github.com/ValeAR1) | Assigned-project setup and queries 17–19 |
+| David García | [@DaichiMercer](https://github.com/DaichiMercer) | Queries 14–16 |
+| Angela Roldán | [@AngelaItzelRoldan](https://github.com/AngelaItzelRoldan) | Queries 20–22 |
 
-**SQL** ([`04.sql`](04.sql)). `DISTINCT` matches the set semantics of relational algebra.
+Original team pull request: #28. Each team member submits the applicable PR URL in Classroom. Correction PR: TODO if required by the instructor.
 
-```sql
-SELECT DISTINCT u.alcaldia, u.colonia, f.consumo_total
-FROM fact_consumo_agua f
-JOIN dim_tiempo t ON f.id_tiempo = t.id_tiempo
-JOIN dim_ubicacion u ON f.id_ubicacion = u.id_ubicacion
-JOIN dim_indice_des d ON f.id_indice_des = d.id_indice_des
-WHERE t.anio = 2019 AND t.bimestre = 2
-  AND d.indice_des = 'ALTO' AND f.consumo_total > 30000
-ORDER BY f.consumo_total DESC;
-```
+## Partial 1
 
-**Result** ([`04-sql.csv`](04-sql.csv)): 15 rows.
+| Project | Evidence |
+| --- | --- |
+| Original project · FARMACONTROL | Project idea, ER diagram, EER diagram, complete relational model, and published landing page |
+| Assigned project · Water consumption in Mexico City (Data Warehouse IJCOPI) | Original article, repository and revision, downloaded folder, and source, data, or schema visible in the repository or article |
 
-| # | alcaldia | colonia | consumo_total (m³) |
+### Gallery · Partial 1
+
+| Original project · FARMACONTROL | Assigned project |
+| --- | --- |
+| ER diagram | Title and authors of the original article |
+| EER diagram | Original repository and downloaded revision |
+| Complete relational model | Downloaded local project folder |
+| Public landing page | Source, data, or schema in the repository or article |
+
+## Partial 2
+
+| Project | Evidence |
+| --- | --- |
+| Original project · FARMACONTROL | Public web application, backend connection to the DBMS, SQL result for the same test record, and deployment architecture diagram |
+| Assigned project · Water consumption in Mexico City (Data Warehouse IJCOPI) | Updated manuscript, local clone per team member, relational algebra queries and results, relational model or normalization analysis, and proposed improvements |
+
+### Gallery · Partial 2
+
+| Original project · FARMACONTROL | Assigned project |
+| --- | --- |
+| Entry screen of the public application | Updated manuscript |
+| Test record submitted through the public application | Repository cloned by a team member |
+| Backend connection to the DBMS with credentials out of view | Relational algebra query with its result |
+| SELECT shows the same test record | Relational model or normalization analysis |
+| Repository cloned by ValeAR1 | [Repository cloned by David García](propio/img/parcial3/clon-daichiMercer.png) |
+
+## Partial 3
+
+Shared demo: [YouTube](https://youtu.be/Csw7lIiGwYI). TODO: confirm the start time of each project's demonstration.
+
+### Original project · FARMACONTROL
+
+A pharmacy management application with a FastAPI backend and PostgreSQL database. It manages products, categories, manufacturers, batches, purchases and sales.
+
+| Project details | Source code | Public application | YouTube demo |
 | --- | --- | --- | --- |
-| 1 | CUAJIMALPA DE MORELOS | PORTAL DEL SOL | 66,650.92 |
-| 2 | MIGUEL HIDALGO | GRANADA | 62,553.86 |
-| 3 | MIGUEL HIDALGO | CHAPULTEPEC POLANCO (POLANCO) | 60,509.68 |
-| 4 | MIGUEL HIDALGO | GRANADA | 48,680.57 |
-| 5 | CUAJIMALPA DE MORELOS | LAS TINAJAS | 45,814.32 |
-| 6 | CUAJIMALPA DE MORELOS | CORREDOR SANTA FE | 43,780.66 |
-| 7 | CUAJIMALPA DE MORELOS | LOMAS DE VISTA HERMOSA | 41,271.43 |
-| 8 | COYOACAN | JARDINES DEL PEDREGAL | 36,355.16 |
-| 9 | CUAJIMALPA DE MORELOS | CORREDOR SANTA FE | 33,835.98 |
-| 10 | CUAJIMALPA DE MORELOS | BOSQUES DE LAS LOMAS | 32,469.27 |
-| 11 | MIGUEL HIDALGO | ANZURES | 32,249.48 |
-| 12 | MIGUEL HIDALGO | BOSQUES DE LAS LOMAS | 32,218.63 |
-| 13 | ALVARO OBREGON | LA LOMA | 31,724.07 |
-| 14 | LA MAGDALENA CONTRERAS | SAN JERONIMO ACULCO - LIDICE (PBLO) | 31,014.41 |
-| 15 | CUAJIMALPA DE MORELOS | LOMAS DE VISTA HERMOSA | 30,175.19 |
+| Links | [FARMACONTROL/propio](propio/README.md) | [Open application](https://practica2-base-de-datos.onrender.com) | [Watch demo](https://youtu.be/Csw7lIiGwYI) |
 
-**How it was checked.** PostgreSQL 16 was loaded with the fork's own `ddl/0_schema.sql` and `etl/*.sql` at commit `dd970dc`, whose `warehouse/` folder is unchanged in the submitted commit `6659d7f` (70,886 consumption facts, 4 development levels). The expression ran in the RelaX engine bundled in the team repository (`practica 6_8/relax/vendedor/relax.js`) over a group exported from that database ([`relax-grupo-agua.txt`](relax-grupo-agua.txt)). RelaX and SQL returned the same 15 rows. This check ran in a clean environment, not on a team member's computer: PENDIENTE, repeat it on your machine and add the RelaX and pgAdmin screenshots (`docs/img/parcial-2/consulta-04-relax.png` and `consulta-04-sql.png`).
+Team contributions · Landing page: [public application](https://practica2-base-de-datos.onrender.com).
+
+### Gallery · Partial 3
+
+| Original project · FARMACONTROL | Evidence |
+| --- | --- |
+| Product catalog | [Products capture](propio/img/parcial3/app-mejoras-productos.png) |
+| Batches and expiration dates | [Batches capture](propio/img/parcial3/app-mejoras-lotes.png) |
+| Final home panel | [Panel de inicio](propio/img/parcial3/panel-inicio.png) |
+| Purchase registration form | [Formulario de compras](propio/img/parcial3/compras-formulario.png) |
+| Sales panel | [Panel de ventas](propio/img/parcial3/panel-ventas.png) |
+
+Supplementary technical evidence: API validation, indexes and view, query plan. See the [complete project README](propio/README.md).
+
+### Assigned project · Water consumption in Mexico City
+
+The assigned data warehouse includes interface improvements for neighborhood consumption history, season and climatic-period filters, and borough comparisons.
+
+| Project details | Fork | Improvements PR | YouTube demo |
+| --- | --- | --- | --- |
+| Links | [Data_Warehouse_IJCOPI](https://github.com/ValeAR1/Data_Warehouse_IJCOPI) | TODO | TODO |
+
+Team contributions · Team GitHub Pages: TODO: confirm URL or indicate local-only demo.
+
+## Credits
+
+Application: Practica2-Base-de-Datos. Assigned project: upstream Data_Warehouse_IJCOPI and fork [ValeAR1/Data_Warehouse_IJCOPI](https://github.com/ValeAR1/Data_Warehouse_IJCOPI). Generative AI disclosure: Claude (Anthropic) and ChatGPT (OpenAI) were used to draft and organize this documentation; the team must verify the technical content and evidence. Claude was also used to draft the deployment diagram.
