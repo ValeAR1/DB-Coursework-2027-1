@@ -47,7 +47,7 @@ Original team pull request: #28. Each team member submits the applicable PR URL 
 | Test record submitted through the public application | Repository cloned by a team member |
 | Backend connection to the DBMS with credentials out of view | Relational algebra query with its result |
 | SELECT shows the same test record | Relational model or normalization analysis |
-| Repository cloned by ValeAR1 | [Repository cloned by David García](propio/img/parcial3/clon-daichiMercer.png) |
+| Repository cloned by ValeAR1 | [Repository cloned by David García](principal/docs/img/parcial2/clon-daichiMercer.png) |
 
 ## Partial 3
 
