@@ -94,14 +94,14 @@ Two filters computed from the reading month: season (spring, summer, autumn, win
 
 | Before | After |
 | --- | --- |
-| ![Before improvement 2](docs/img/parcial-3/mejora-02-antes.png) | ![After improvement 2](docs/img/parcial-3/mejora-02-despues.png) |
+| ![Before improvement 2](docs/img/parcial-3/imagen-prueba2yprueba3-antes.png) | ![After improvement 2](docs/img/parcial-3/mejora-02-despues.png) |
 
 #### Improvement 3 · Consumption comparison between boroughs
 Comparison table that groups the filtered records by borough, adds up their consumption, sorts from highest to lowest and assigns a ranking position. Test: winter, all climatic periods, top 5 are Cuauhtémoc, Miguel Hidalgo, Benito Juárez, Gustavo A. Madero and Álvaro Obregón (the SQL check on the warehouse gives the same order; the data only has the February reading, 28 February 2019, which is winter under both season rules).
 
 | Before | After |
 | --- | --- |
-| ![Before improvement 3](docs/img/parcial-3/mejora-03-antes.png) | ![After improvement 3](docs/img/parcial-3/mejora-03-despues.png) |
+| ![Before improvement 3](docs/img/parcial-3/imagen-prueba2yprueba3-antes.png) | ![After improvement 3](docs/img/parcial-3/imagen-prueba3-despues.png) |
 
 ### Evidence for Partial 3
 
